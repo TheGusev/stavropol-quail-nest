@@ -3,6 +3,7 @@ import { FarmTeam } from "@/components/FarmTeam";
 import { PageShell } from "@/components/PageShell";
 import { CtaButtons } from "@/components/CtaButtons";
 import { ExtraContacts } from "@/components/ExtraContacts";
+import { FARM_VISIT_POLICY } from "@/lib/farm-policy";
 import { FaqAccordion, faqJsonLd, type FaqItem } from "@/components/FaqAccordion";
 import { buildHead, jsonLdScript } from "@/lib/seo";
 import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_TEL, SITE_NAME, SITE_URL, telUrl } from "@/lib/contacts";
@@ -17,7 +18,7 @@ const FAQ: FaqItem[] = [
   { q: "Какая продукция есть на ферме?", a: "Инкубационные яйца для вывода, суточные и подрощенные перепелята, тушки перепела. Наличие и дату подготовки заказа уточняйте перед покупкой." },
   { q: "Доставляете ли вы по России?", a: "Да, доставка по всей России. Способ, стоимость и срок согласуем по адресу и виду продукции перед отправкой." },
   { q: "Есть ли документы на продукцию?", a: "Да, ферма оформлена официально, продукция сопровождается ветеринарными документами через систему «Меркурий»." },
-  { q: "Можно ли приехать на ферму?", a: "Да, по предварительной договорённости. Мы открыты, показываем процесс и условия содержания птицы." },
+  { q: "Можно ли посетить ферму?", a: FARM_VISIT_POLICY.answer },
 ];
 
 export const Route = createFileRoute("/")({

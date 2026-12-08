@@ -2,8 +2,12 @@ import { describe, test } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert";
 import { optLeadSchema, PRODUCTS } from "../components/OptLeadForm";
 import { MAX_URL } from "./contacts";
+import { FARM_VISIT_POLICY } from "./farm-policy";
 
 describe("Актуальная продукция", () => {
+  test("Посещение фермы не разрешено", () => {
+    strictEqual(FARM_VISIT_POLICY.allowed, false);
+  });
   test("В оптовой заявке доступны только инкубационные яйца, перепелята и тушки", () => {
     deepStrictEqual([...PRODUCTS], [
       "Инкубационное яйцо",

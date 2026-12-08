@@ -22,7 +22,7 @@ export function FarmTeam() {
     <div>
       <h2 className="font-serif text-2xl font-semibold md:text-3xl">Кто стоит за фермой</h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        Мы сами выращиваем перепелов — от инкубации до доставки. Инкубаторы свои, стабильный вывод около 90%. Можно приехать и посмотреть ферму.
+        Мы сами выращиваем перепелов — от инкубации до доставки. Инкубаторы свои, стабильный вывод около 90%. На фотографиях и видео — наша птица и хозяйство.
       </p>
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
         {PHOTOS.slice(0, 4).map((src, i) => (
@@ -48,7 +48,7 @@ export function FarmTeam() {
       </Accordion>
       <div className="mt-5 flex flex-wrap gap-3">
         <a href={telUrl()} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"><Phone className="h-4 w-4" /> Позвонить</a>
-        <a href={whatsappUrl("Здравствуйте! Хочу приехать посмотреть ферму.")} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
+        <a href={whatsappUrl("Здравствуйте! Хочу уточнить наличие продукции и сделать заказ.")} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
       </div>
       {open !== null && <Lightbox photos={PHOTOS} title="Наша ферма" start={open} onClose={() => setOpen(null)} />}
     </div>
