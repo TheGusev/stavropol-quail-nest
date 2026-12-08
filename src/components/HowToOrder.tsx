@@ -3,7 +3,7 @@ import { MessageCircle, Calendar, Truck } from "lucide-react";
 const STEPS = [
   { icon: MessageCircle, title: "Напишите в WhatsApp", text: "Или позвоните. Мы примем заказ за 1–2 минуты." },
   { icon: Calendar, title: "Согласуем дату и состав", text: "Подберём фасовку, объём и удобное время." },
-  { icon: Truck, title: "Доставка или самовывоз", text: "Курьер по Ставрополю/Михайловску, ТК — по краю." },
+  { icon: Truck, title: "Доставка или самовывоз", text: "Доставка по всей России. Способ и сроки согласуем под ваш заказ." },
 ];
 
 export function HowToOrder() {

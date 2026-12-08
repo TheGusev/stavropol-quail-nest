@@ -22,7 +22,7 @@ export const Route = createFileRoute("/kontakty")({
 function Page() {
   return (
     <PageShell>
-      <PageHero kicker="Связаться" title="О ферме и контакты" lead="Позвоните или напишите в WhatsApp — ответим и всё подскажем." image={FARM_INCUBATOR} imageAlt="Хозяин фермы у инкубатора" />
+      <PageHero kicker="Связаться" title="О ферме и контакты" lead="Доставка по всей России. Позвоните или напишите в WhatsApp или MAX — всё подскажем." image={FARM_INCUBATOR} imageAlt="Хозяин фермы у инкубатора" />
       <Section>
         <div className="grid gap-10 md:grid-cols-[1fr,1fr]">
           <div className="space-y-4">

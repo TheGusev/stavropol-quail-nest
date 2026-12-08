@@ -1,47 +1,33 @@
-import { useState } from "react";
-import { AVITO_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/contacts";
+import { Button } from "@/components/ui/button";
+import { AVITO_URL, MAX_URL } from "@/lib/contacts";
+import maxLogo from "@/assets/brands/max.svg";
+import avitoLogo from "@/assets/brands/avito-icon.svg";
 
-/** Макс (копирует номер) и Авито — используются рядом с WhatsApp. */
 export function MaxButton({ className = "" }: { className?: string }) {
-  const [copied, setCopied] = useState(false);
   return (
-    <button
-      type="button"
-      onClick={() => {
-        void navigator.clipboard?.writeText(PHONE_TEL).then(() => {
-          setCopied(true);
-          setTimeout(() => setCopied(false), 1800);
-        });
-      }}
-      className={`inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-primary ${className}`}
-      aria-label={`Макс: ${PHONE_DISPLAY}, скопировать номер`}
-    >
-      <span className="grid h-5 w-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">M</span>
-      {copied ? "Номер скопирован" : `Макс: ${PHONE_DISPLAY}`}
-    </button>
+    <Button asChild variant="outline" className={`h-12 min-w-0 gap-2 bg-card text-base ${className}`}>
+      <a href={MAX_URL} target="_blank" rel="noopener noreferrer">
+        <img src={maxLogo} alt="" aria-hidden="true" className="h-7 w-7 shrink-0 object-contain" />
+        Написать в MAX
+      </a>
+    </Button>
   );
 }
 
 export function AvitoLink({ className = "" }: { className?: string }) {
   return (
-    <a
-      href={AVITO_URL}
-      target="_blank"
-      rel="noopener"
-      className={`inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium hover:border-primary ${className}`}
-    >
-      <span className="grid h-5 w-5 grid-cols-2 gap-[2px] p-[2px]" aria-hidden>
-        <span className="rounded-full bg-primary" /><span className="rounded-full bg-accent" />
-        <span className="rounded-full bg-accent" /><span className="rounded-full bg-primary" />
-      </span>
-      Мы на Авито
-    </a>
+    <Button asChild variant="outline" className={`h-12 min-w-0 gap-2 bg-card text-base ${className}`}>
+      <a href={AVITO_URL} target="_blank" rel="noopener noreferrer">
+        <img src={avitoLogo} alt="" aria-hidden="true" className="h-7 w-7 shrink-0 object-contain" />
+        Мы на Авито
+      </a>
+    </Button>
   );
 }
 
 export function ExtraContacts({ className = "" }: { className?: string }) {
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`grid w-full grid-cols-1 gap-3 min-[380px]:grid-cols-2 ${className}`}>
       <MaxButton />
       <AvitoLink />
     </div>

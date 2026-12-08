@@ -1,2 +1,3 @@
 - Product/breed photos live as compressed JPGs in src/assets (not CDN pointers): the site is self-hosted on Apache, where /__l5e asset URLs don't resolve.
 - Site menu (header + footer) comes only from src/lib/nav.ts; city pages stay out of the menu and are linked only in the footer — keeps navigation short for older visitors.
+- Messenger and marketplace buttons share ExtraContacts and URLs from contacts.ts; use local original brand SVG assets so every placement works on Apache without an asset service. MAX icon source: https://max.ru/favicon.svg; Avito source: https://commons.wikimedia.org/wiki/File:Avito_logo.svg (the icon is a crop of the original).
