@@ -2,6 +2,7 @@ import { FarmVideo } from "@/components/FarmVideo";
 import { useState } from "react";
 import { Egg, Thermometer, Warehouse, Phone, MessageCircle } from "lucide-react";
 import { Lightbox } from "@/components/BreedGallery";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { telUrl, whatsappUrl } from "@/lib/contacts";
 import q1 from "@/assets/farm/owner-quail-1.jpg";
 import q2 from "@/assets/farm/owner-quail-2.jpg";
@@ -31,13 +32,20 @@ export function FarmTeam() {
         ))}
       </div>
       <FarmVideo kind="hatch" />
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        {[{ i: Warehouse, t: "Свои инкубаторы" }, { i: Egg, t: "Стабильный вывод ~90%" }, { i: Thermometer, t: "Брудер для перепелят" }].map((f) => (
-          <div key={f.t} className="flex items-center gap-2 rounded-xl border border-border bg-card p-3 text-sm font-medium">
-            <f.i className="h-5 w-5 text-primary" /> {f.t}
-          </div>
+      <Accordion type="multiple" className="mt-6 space-y-3">
+        {[
+          { i: Warehouse, t: "Свои инкубаторы", text: "Выводим перепелят в собственных инкубаторах. Перед закладкой отбираем яйца по форме, размеру и состоянию скорлупы, подписываем партии по породам. Во время инкубации важны стабильные температура и влажность, переворот яиц и вентиляция. Режим выбирайте по инструкции вашего инкубатора; проверяйте датчики и не открывайте камеру без необходимости." },
+          { i: Egg, t: "Стабильный вывод ~90%", text: "На нашей ферме вывод составляет около 90%. Это наш результат, а не гарантия для каждой домашней закладки: на него влияют оплодотворённость, срок хранения, перевозка и режим инкубации. Для хорошего результата выбирайте целые яйца, соблюдайте условия хранения и рекомендации производителя инкубатора. После доставки не мойте скорлупу, осмотрите партию и подготовьте яйца к закладке по памятке на странице доставки." },
+          { i: Thermometer, t: "Брудер для перепелят", text: "Брудер — тёплое место для выращивания птенцов после вывода. До их появления подготовьте обогрев, сухую нескользкую подстилку, корм и безопасную поилку. Суточным перепелятам нужна температура около +35…+37 °C в тёплой зоне и возможность отойти от источника тепла. Следите за поведением: скучивание может указывать на холод, уход от обогрева — на перегрев. Поддерживайте чистоту, свежую воду и проветривание без сквозняков; температуру снижайте постепенно по мере роста птицы." },
+        ].map((f) => (
+          <AccordionItem key={f.t} value={f.t} className="rounded-lg border border-border bg-card px-4">
+            <AccordionTrigger className="gap-3 text-base hover:no-underline [&>svg]:motion-reduce:transition-none">
+              <span className="flex items-center gap-3"><f.i className="h-5 w-5 shrink-0 text-primary" />{f.t}</span>
+            </AccordionTrigger>
+            <AccordionContent className="text-base leading-relaxed text-muted-foreground" >{f.text}</AccordionContent>
+          </AccordionItem>
         ))}
-      </div>
+      </Accordion>
       <div className="mt-5 flex flex-wrap gap-3">
         <a href={telUrl()} className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"><Phone className="h-4 w-4" /> Позвонить</a>
         <a href={whatsappUrl("Здравствуйте! Хочу приехать посмотреть ферму.")} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-medium"><MessageCircle className="h-4 w-4" /> WhatsApp</a>
@@ -52,7 +60,7 @@ export function FarmStrip() {
     <div className="not-prose">
       <div className="text-sm font-medium text-muted-foreground">Это мы</div>
       <div className="mt-2 grid grid-cols-3 gap-2">
-        {[q1, incubator, brooder].map((s, i) => <img key={s} src={s} alt={ALTS[[0, 1, 3][i]!]} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />)}
+        {[q1, incubator, brooder].map((s, i) => <img key={s} src={s} alt={ALTS[[0, 1, 3][i] ?? 0]} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />)}
       </div>
     </div>
   );
