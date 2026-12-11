@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { reachGoal } from "@/lib/metrika";
 import { Volume2, VolumeX } from "lucide-react";
 import hatchSrc from "@/assets/video/vyvod-ptentsov.mp4";
 import hatchPoster from "@/assets/video/vyvod-ptentsov.jpg";
@@ -29,7 +30,7 @@ export function FarmVideo({ kind, title }: { kind: keyof typeof VIDEOS; title?: 
         />
         <button
           type="button"
-          onClick={() => setMuted((m) => !m)}
+          onClick={() => { if (muted) reachGoal("video_play"); setMuted((m) => !m); }}
           className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur"
           aria-label={muted ? "Включить звук" : "Выключить звук"}
         >

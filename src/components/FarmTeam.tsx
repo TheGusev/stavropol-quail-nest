@@ -1,5 +1,6 @@
 import { FarmVideo } from "@/components/FarmVideo";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { reachGoal } from "@/lib/metrika";
 import { Egg, Thermometer, Warehouse, Phone, MessageCircle } from "lucide-react";
 import { Lightbox } from "@/components/BreedGallery";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -17,6 +18,7 @@ const PHOTOS = [q1, incubator, thumb, brooder, q2, trays];
 const ALTS = ["Хозяин фермы с перепелом", "У инкубатора с лотками яиц", "Среди клеток с птицей", "Брудер с перепелятами", "Перепел в руках на ферме", "Лотки инкубатора с яйцами"];
 
 export function FarmTeam() {
+  const openCount = useRef(0);
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div>
@@ -32,7 +34,7 @@ export function FarmTeam() {
         ))}
       </div>
       <FarmVideo kind="hatch" />
-      <Accordion type="multiple" className="mt-6 space-y-3">
+      <Accordion type="multiple" onValueChange={(v) => { if (v.length > openCount.current) reachGoal("farm_details"); openCount.current = v.length; }} className="mt-6 space-y-3">
         {[
           { i: Warehouse, t: "Свои инкубаторы", text: "Выводим перепелят в собственных инкубаторах. Перед закладкой отбираем яйца по форме, размеру и состоянию скорлупы, подписываем партии по породам. Во время инкубации важны стабильные температура и влажность, переворот яиц и вентиляция. Режим выбирайте по инструкции вашего инкубатора; проверяйте датчики и не открывайте камеру без необходимости." },
           { i: Egg, t: "Стабильный вывод ~90%", text: "На нашей ферме вывод составляет около 90%. Это наш результат, а не гарантия для каждой домашней закладки: на него влияют оплодотворённость, срок хранения, перевозка и режим инкубации. Для хорошего результата выбирайте целые яйца, соблюдайте условия хранения и рекомендации производителя инкубатора. После доставки не мойте скорлупу, осмотрите партию и подготовьте яйца к закладке по памятке на странице доставки." },

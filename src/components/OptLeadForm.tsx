@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
+import { reachGoal } from "@/lib/metrika";
 import { PHONE_DISPLAY, telUrl, whatsappUrl } from "@/lib/contacts";
 
 export const PRODUCTS = ["Инкубационное яйцо", "Тушки перепела", "Суточные / подрощенные перепелята"] as const;
@@ -97,6 +98,7 @@ export function OptLeadForm() {
         setErrors({});
         const text = buildWaText(res.data);
         const url = whatsappUrl(text);
+        reachGoal("form_opt");
         console.log("[opt-lead]", res.data);
         // открываем WhatsApp в новой вкладке
         if (typeof window !== "undefined") window.open(url, "_blank", "noopener");

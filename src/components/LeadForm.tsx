@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { reachGoal } from "@/lib/metrika";
 import { CheckCircle2 } from "lucide-react";
 
 const schema = z.object({
@@ -47,6 +48,7 @@ export function LeadForm({ subject = "Заявка с сайта" }: { subject?:
         setErrors({});
         // MVP: stub-отправка
         console.log("[lead]", subject, res.data);
+        reachGoal("form_lead");
         setDone(true);
       }}
     >
