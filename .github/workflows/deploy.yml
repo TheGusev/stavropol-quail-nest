@@ -35,6 +35,21 @@ jobs:
           path: dist/
           retention-days: 14
 
+      - name: Check FTP connectivity
+        continue-on-error: true
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          echo "FTP_HOST length: ${#FTP_HOST}"
+          echo "--- DNS:"
+          getent hosts "$FTP_HOST" || echo "DNS FAIL"
+          echo "--- TCP 21:"
+          timeout 15 bash -c "echo > /dev/tcp/$FTP_HOST/21" && echo "TCP 21 OK" || echo "TCP 21 FAIL"
+          echo "--- FTPS login via curl:"
+          curl -sS -v --max-time 30 --ssl-reqd --insecure -u "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/" -o /dev/null 2>&1 | tail -25 || true
+
       - name: Deploy via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -45,6 +60,8 @@ jobs:
           server-dir: ${{ secrets.FTP_PATH }}/
           protocol: ftps
           port: 21
+          timeout: 60000
+          log-level: standard
           exclude: |
             **/.git*
             **/.git*/**
