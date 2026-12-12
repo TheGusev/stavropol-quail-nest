@@ -92,7 +92,7 @@
     100deg,
     var(--foreground) 0%,
     var(--foreground) 40%,
-    oklch(0.92 0.05 80) 50%,
+    var(--primary) 50%,
     var(--foreground) 60%,
     var(--foreground) 100%
   );

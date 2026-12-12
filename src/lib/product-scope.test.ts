@@ -1,7 +1,7 @@
 import { describe, test } from "node:test";
 import { deepStrictEqual, strictEqual } from "node:assert";
 import { optLeadSchema, PRODUCTS } from "../components/OptLeadForm";
-import { MAX_URL } from "./contacts";
+import { MAX_ORDER_TEXT, MAX_URL, SITE_NAME } from "./contacts";
 import { FARM_VISIT_POLICY } from "./farm-policy";
 
 describe("Актуальная продукция", () => {
@@ -28,7 +28,16 @@ describe("Актуальная продукция", () => {
     strictEqual(optLeadSchema.safeParse({ ...order, products: ["Пищевое яйцо"] }).success, false);
   });
 
+  test("Публичное название фермы — Перепела Ставрополья", () => {
+    strictEqual(SITE_NAME, "Перепела Ставрополья");
+  });
+
   test("MAX открывает профиль, предоставленный владельцем", () => {
     strictEqual(MAX_URL, "https://max.ru/u/f9LHodD0cOInz-kWvugspBCJdxjpSR3brjZ8TCKyzm56KnWlw3qsyqbt5hA");
+  });
+
+  test("Текст для MAX обозначает заказ и источник с сайта", () => {
+    strictEqual(MAX_ORDER_TEXT.includes("Хочу заказать продукцию фермы"), true);
+    strictEqual(MAX_ORDER_TEXT.includes("Заявка с сайта «Перепела Ставрополья»"), true);
   });
 });

@@ -1,4 +1,5 @@
 export const NAV = [
+  { to: "/", label: "Главная" },
   { to: "/inkubatsionnoe-yaytso", label: "Инкубационное яйцо" },
   { to: "/perepelyata", label: "Перепелята" },
   { to: "/myaso-perepela", label: "Тушки" },

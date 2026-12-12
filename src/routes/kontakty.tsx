@@ -11,7 +11,7 @@ import { Phone, MessageCircle, Mail, MapPin } from "lucide-react";
 export const Route = createFileRoute("/kontakty")({
   head: () =>
     buildHead({
-      title: "О ферме и контакты — «Ставропольский Перепел»",
+      title: "О ферме и контакты — «Перепела Ставрополья»",
       description:
         "Телефон, WhatsApp, email и адрес фермы. Напишите нам — ответим в течение рабочего дня и согласуем заказ.",
       path: "/kontakty/",
