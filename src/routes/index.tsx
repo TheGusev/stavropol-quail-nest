@@ -8,7 +8,7 @@ import { FaqAccordion, faqJsonLd, type FaqItem } from "@/components/FaqAccordion
 import { buildHead, jsonLdScript } from "@/lib/seo";
 import { ADDRESS, EMAIL, PHONE_DISPLAY, PHONE_TEL, SITE_NAME, SITE_URL, telUrl } from "@/lib/contacts";
 import { ArrowRight } from "lucide-react";
-import heroQuail from "@/assets/tehas-home.jpg";
+import heroBrand from "@/assets/brands/perepela-stavropolya-main.jpg";
 import { DAY_CHICKS } from "@/lib/chick-photos";
 import { INCUBATOR_PHOTOS } from "@/lib/pack-photos";
 import { MEAT_PHOTOS } from "@/lib/breed-photos";
@@ -96,7 +96,11 @@ function HomePage() {
             <div className="mt-4 flex justify-center"><CtaButtons size="lg" /></div>
             <ExtraContacts className="mt-3" />
           </div>
-          <img src={heroQuail} alt="Белый перепел породы Техас в руках" className="aspect-[4/3] w-full rounded-2xl object-cover shadow-md" />
+          <img
+            src={heroBrand}
+            alt="Перепела Ставрополья — логотип фермы"
+            className="mx-auto aspect-square w-full max-w-md rounded-2xl border border-border bg-card object-contain shadow-md"
+          />
         </div>
       </section>
 
