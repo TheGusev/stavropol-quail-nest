@@ -1,6 +1,5 @@
-import f1 from "@/assets/breeds/feniks-1.jpg";
+import silverPhoenix from "@/assets/breeds/feniks-serebristyy.jpg";
 import f2 from "@/assets/breeds/feniks-2.jpg";
-import p1 from "@/assets/breeds/faraon-1.jpg";
 import p2 from "@/assets/breeds/faraon-2.jpg";
 import p3 from "@/assets/breeds/faraon-3.jpg";
 import t1 from "@/assets/breeds/tehas-1.jpg";
@@ -18,7 +17,7 @@ import d1 from "@/assets/breeds/dmitrovskaya-1.jpg";
 
 export const BREED_PHOTOS: Record<string, string[]> = {
   "Феникс золотистый": [f2],
-  "Серебристый Феникс": [f1, p1],
+  "Серебристый Феникс": [silverPhoenix],
   "Фараон": [p2, p3, p4, p6, p7],
   "Саладон": [s1],
   "Техас утяжелённый (белый)": [t1, t2, t4],
