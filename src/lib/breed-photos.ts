@@ -17,15 +17,16 @@ import m4 from "@/assets/meat/tushki-4.jpg";
 import d1 from "@/assets/breeds/dmitrovskaya-1.jpg";
 
 export const BREED_PHOTOS: Record<string, string[]> = {
-  "Феникс золотистый": [f1, f2],
-  "Фараон": [p1, p2, p3, p4, p6, p7],
+  "Феникс золотистый": [f2],
+  "Серебристый Феникс": [f1, p1],
+  "Фараон": [p2, p3, p4, p6, p7],
   "Саладон": [s1],
   "Техас утяжелённый (белый)": [t1, t2, t4],
   "Дмитровская": [d1],
 };
 
 export const HERO_FENIKS = f2;
-export const HERO_FARAON = p1;
+export const HERO_FARAON = p2;
 export const HERO_TEHAS = t2;
 
 export const MEAT_PHOTOS = [m1, m2, m3, m4];
