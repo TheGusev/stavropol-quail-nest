@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { BREED_PHOTOS } from "@/lib/breed-photos";
+import { birdGalleryCovers } from "@/lib/bird-gallery";
+import { Button } from "@/components/ui/button";
 
 export function Lightbox({ photos, title, start = 0, onClose }: { photos: string[]; title: string; start?: number; onClose: () => void }) {
   const [i, setI] = useState(start);
@@ -27,9 +29,9 @@ export function Lightbox({ photos, title, start = 0, onClose }: { photos: string
   );
 }
 
-/** Лента всех фото пород фермы. */
+/** По одной обложке на породу; остальные снимки открываются по нажатию. */
 export function OurBirds() {
-  const items = Object.entries(BREED_PHOTOS).flatMap(([breed, ps]) => ps.map((src, idx) => ({ breed, src, idx })));
+  const items = birdGalleryCovers(BREED_PHOTOS);
   const [open, setOpen] = useState<{ breed: string; idx: number } | null>(null);
   return (
     <div className="not-prose">
@@ -37,10 +39,10 @@ export function OurBirds() {
       <p className="mt-2 text-muted-foreground">Реальные фото птицы с нашей фермы.</p>
       <div className="mt-5 flex snap-x gap-3 overflow-x-auto pb-2">
         {items.map((it) => (
-          <button key={it.src} onClick={() => setOpen(it)} className="w-44 shrink-0 snap-start text-left sm:w-56">
+          <Button variant="ghost" key={it.breed} onClick={() => setOpen(it)} aria-label={`Фото породы ${it.breed}`} className="block h-auto w-44 shrink-0 snap-start whitespace-normal p-0 text-left hover:bg-transparent sm:w-56">
             <img src={it.src} alt={`Перепел породы ${it.breed}`} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover" />
             <span className="mt-1.5 block text-sm font-medium">{it.breed}</span>
-          </button>
+          </Button>
         ))}
       </div>
       {open && <Lightbox photos={BREED_PHOTOS[open.breed] ?? []} title={open.breed} start={open.idx} onClose={() => setOpen(null)} />}

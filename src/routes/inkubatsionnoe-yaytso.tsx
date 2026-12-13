@@ -101,6 +101,7 @@ function Page() {
         <h2 className="font-serif text-2xl font-semibold md:text-3xl">Породы и цены за штуку</h2>
         <p className="mt-2 text-muted-foreground">Инкубационное яйцо с нашей фермы. Стабильный вывод — около 90%.</p>
         <div className="mt-6"><BreedPriceGrid breeds={EGG_BREEDS} product="инкубационное яйцо" /></div>
+        <p className="mt-6 text-base text-muted-foreground">Помимо золотистого Феникса, на ферме есть Серебристый Феникс. Наличие инкубационного яйца и перепелят этой породы уточняйте при заказе.</p>
         <div className="mt-10"><OurBirds /></div>
         <div className="mt-10"><PackingBlock /></div>
       </Section>

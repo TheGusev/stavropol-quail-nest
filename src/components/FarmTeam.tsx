@@ -22,7 +22,7 @@ export function FarmTeam() {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <div>
-      <h2 className="font-serif text-2xl font-semibold md:text-3xl">Кто стоит за фермой</h2>
+      <h2 className="font-serif text-2xl font-semibold md:text-3xl">Наша команда</h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         Мы сами выращиваем перепелов — от инкубации до доставки. Инкубаторы свои, стабильный вывод около 90%. На фотографиях и видео — наша птица и хозяйство.
       </p>
